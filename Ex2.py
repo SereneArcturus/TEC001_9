@@ -1,16 +1,14 @@
-def find_keyword_lines():
-    print("Type text you want here - remember to type END to finish:")
+def find_keyword_lines_file(file_name, keyword):
     lines = []
-    while True:
-        line = input()
-        if line == "END":
-            break
-        lines.append(line)
-    keyword = input("Type the keyword you want to search here: ")
+    with open(file_name, 'r') as f:
+        for line in f:
+            lines.append(line)
     result = []
+    keyword = keyword.strip().lower()  
     for i in range(len(lines)):
-        if keyword in lines[i]:
+        line = lines[i].strip().lower()  
+        if keyword in line:  
             result.append(i + 1)  
     return result
-found_lines = find_keyword_lines()
-print("Your keyword have been found in these lines:", found_lines)
+found_lines = find_keyword_lines_file("input_2.txt", "abc")
+print("These are lines that has your keyword:", found_lines)
